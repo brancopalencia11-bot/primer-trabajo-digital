@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recetario Digital</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, textarea {
+            width: 90%;
+            margin: 10px;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .receta {
+            border: 1px solid #ddd;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍲 Recetario Digital</h1>
+
+    <div class="container">
+        <input type="text" id="nombre" placeholder="Nombre de la receta">
+        <textarea id="ingredientes" placeholder="Ingredientes"></textarea>
+        <textarea id="preparacion" placeholder="Preparación"></textarea>
+        <br>
+        <button onclick="agregarReceta()">Agregar Receta</button>
+
+        <div id="listaRecetas"></div>
+    </div>
+
+    <script>
+        function agregarReceta() {
+            let nombre = document.getElementById("nombre").value;
+            let ingredientes = document.getElementById("ingredientes").value;
+            let preparacion = document.getElementById("preparacion").value;
+
+            if(nombre === "" || ingredientes === "" || preparacion === "") {
+                alert("Por favor completa todos los campos");
+                return;
+            }
+
+            let nuevaReceta = document.createElement("div");
+            nuevaReceta.classList.add("receta");
+
+            nuevaReceta.innerHTML = `
+                <h3>${nombre}</h3>
+                <p><strong>Ingredientes:</strong> ${ingredientes}</p>
+                <p><strong>Preparación:</strong> ${preparacion}</p>
+            `;
+
+            document.getElementById("listaRecetas").appendChild(nuevaReceta);
+
+            document.getElementById("nombre").value = "";
+            document.getElementById("ingredientes").value = "";
+            document.getElementById("preparacion").value = "";
+        }
+    </script>
+
+</body>
+</html>
